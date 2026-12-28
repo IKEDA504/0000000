@@ -67,7 +67,7 @@ const Cell: React.FC<{
   </div>
 );
 
-const Sheet: React.FC<{
+export const Sheet: React.FC<{
   month: string;
   /** Frame at which the total appears. Negative = already there. */
   resultAt: number;

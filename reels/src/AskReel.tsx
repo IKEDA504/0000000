@@ -60,7 +60,7 @@ const Table: React.FC<{ top: number }> = ({ top }) => (
   </Panel>
 );
 
-const Asked: React.FC<{ color: string; children: React.ReactNode }> = ({
+export const Asked: React.FC<{ color: string; children: React.ReactNode }> = ({
   color,
   children,
 }) => (
@@ -143,7 +143,7 @@ export const AskReel: React.FC = () => (
       <Vo reel="ask" n={1} at={2} />
     </Sequence>
 
-    <Sequence name="2 Vague" from={130} durationInFrames={156}>
+    <Sequence name="2 Vague" from={130} durationInFrames={168}>
       <Title top="「分析して」だけだと" main="数字が並ぶだけ" />
       <Table top={640} />
       <Panel top={984} border="#6b7588">
@@ -166,7 +166,7 @@ export const AskReel: React.FC = () => (
       <Vo reel="ask" n={2} at={4} />
     </Sequence>
 
-    <Sequence name="3 Prompt" from={286} durationInFrames={190}>
+    <Sequence name="3 Prompt" from={298} durationInFrames={190}>
       <Title top="表と一緒に" main="こう聞いてみて" />
       <AskPrompt />
       <Caption>数・相手・次の一手を入れる</Caption>
@@ -174,7 +174,7 @@ export const AskReel: React.FC = () => (
       <Sfx name="pop" at={0} />
     </Sequence>
 
-    <Sequence name="4 Better" from={476} durationInFrames={180}>
+    <Sequence name="4 Better" from={488} durationInFrames={180}>
       <Title top="分かることと" main="次にやることまで" />
       <Panel top={650}>
         <Asked color={GREEN}>AIの答え</Asked>
@@ -214,7 +214,7 @@ export const AskReel: React.FC = () => (
       <Sfx name="ding" at={56} />
     </Sequence>
 
-    <Sequence name="5 Save" from={656} durationInFrames={110}>
+    <Sequence name="5 Save" from={668} durationInFrames={110}>
       <Title top="次に表を渡すときに" main="保存してね" />
       <AskPrompt />
       <Caption>この文を表と一緒に送るだけ</Caption>

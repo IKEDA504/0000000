@@ -1,5 +1,12 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { AskReel } from "./AskReel";
+import {
+  AskCover,
+  ExcelCover,
+  PdfCover,
+  PosterCover,
+  TidyCover,
+} from "./Covers";
 import { ExcelReel } from "./ExcelReel";
 import { PdfReel } from "./PdfReel";
 import { PosterReel } from "./PosterReel";
@@ -24,13 +31,13 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="AskReel"
       component={AskReel}
-      durationInFrames={766}
+      durationInFrames={778}
       {...format}
     />
     <Composition
       id="PdfReel"
       component={PdfReel}
-      durationInFrames={671}
+      durationInFrames={695}
       {...format}
     />
     <Composition
@@ -39,5 +46,15 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={710}
       {...format}
     />
+    <Still id="ExcelCover" component={ExcelCover} width={1080} height={1920} />
+    <Still
+      id="PosterCover"
+      component={PosterCover}
+      width={1080}
+      height={1920}
+    />
+    <Still id="AskCover" component={AskCover} width={1080} height={1920} />
+    <Still id="PdfCover" component={PdfCover} width={1080} height={1920} />
+    <Still id="TidyCover" component={TidyCover} width={1080} height={1920} />
   </>
 );

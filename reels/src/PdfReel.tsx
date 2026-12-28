@@ -34,7 +34,7 @@ const FACTS = new Map<number, string>([
   [TODO[1], TODO[0]],
 ]);
 
-const Page: React.FC<{ n: number; width: number }> = ({ n, width }) => {
+export const Page: React.FC<{ n: number; width: number }> = ({ n, width }) => {
   const u = width / 100;
   return (
     <div
@@ -191,7 +191,7 @@ const PdfPrompt: React.FC = () => (
   </PromptCard>
 );
 
-const Stack: React.FC = () => (
+export const Stack: React.FC = () => (
   <div style={{ position: "absolute", left: 0, top: 0 }}>
     {[5, 4, 3, 2, 1, 0].map((i) => (
       <div
@@ -213,7 +213,7 @@ export const PdfReel: React.FC = () => (
   <AbsoluteFill style={{ fontFamily: FONT }}>
     <BlockWorld theme="snow" />
 
-    <Sequence name="1 Hook" durationInFrames={102}>
+    <Sequence name="1 Hook" durationInFrames={118}>
       <Title still top="24ページのPDF" main="全部読まなくていい" />
       <Stack />
       <Panel
@@ -236,13 +236,13 @@ export const PdfReel: React.FC = () => (
       <Vo reel="pdf" n={1} at={2} />
     </Sequence>
 
-    <Sequence name="2 Document" from={102} durationInFrames={84}>
+    <Sequence name="2 Document" from={118} durationInFrames={92}>
       <Title top="この長い資料を" main="要点3つにする" />
       <Scroller />
       <Vo reel="pdf" n={2} at={4} />
     </Sequence>
 
-    <Sequence name="3 Prompt" from={186} durationInFrames={200}>
+    <Sequence name="3 Prompt" from={210} durationInFrames={200}>
       <Title top="AIにPDFをのせて" main="こう送るだけ" />
       <PdfPrompt />
       <Caption>「ページ番号」がポイント</Caption>
@@ -250,7 +250,7 @@ export const PdfReel: React.FC = () => (
       <Sfx name="pop" at={0} />
     </Sequence>
 
-    <Sequence name="4 Answer" from={386} durationInFrames={175}>
+    <Sequence name="4 Answer" from={410} durationInFrames={175}>
       <Title top="ページ番号つきで" main="確認もすぐできる" />
       <Summary />
       <Note top={1330}>※架空の資料・回答例です</Note>
@@ -258,7 +258,7 @@ export const PdfReel: React.FC = () => (
       <Sfx name="ding" at={52} />
     </Sequence>
 
-    <Sequence name="5 Save" from={561} durationInFrames={110}>
+    <Sequence name="5 Save" from={585} durationInFrames={110}>
       <Title top="長い資料が来たときに" main="保存してね" />
       <PdfPrompt />
       <Caption>{"大事な所は\n元のページを確認しよう"}</Caption>

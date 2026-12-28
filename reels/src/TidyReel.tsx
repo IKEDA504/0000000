@@ -15,14 +15,14 @@ import {
 } from "./ui";
 
 // Fictional names and amounts. BEFORE[i] and AFTER[i] are the same record.
-const BEFORE = [
+export const BEFORE = [
   ["12/1", "田中 太郎", "3,200"],
   ["2026.12.3", "佐藤　花子", "4,500"],
   ["12月3日", "佐藤花子", "4,500"],
   ["2026-12-5", "鈴木 一郎", "2,800"],
   ["12/8", "高橋 美咲", "6,100"],
 ];
-const AFTER = [
+export const AFTER = [
   ["2026/12/01", "田中太郎", "3,200", ""],
   ["2026/12/03", "佐藤花子", "4,500", "重複？"],
   ["2026/12/03", "佐藤花子", "4,500", "重複？"],
@@ -30,7 +30,7 @@ const AFTER = [
   ["2026/12/08", "高橋美咲", "6,100", ""],
 ];
 
-const Table: React.FC<{
+export const Table: React.FC<{
   rows: string[][];
   top: number;
   tidy?: boolean;
