@@ -7,9 +7,9 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { BlockWorld } from "./BlockWorld";
 import { FONT } from "./fonts";
 
-const NAVY = "#0d2350";
 const YELLOW = "#ffd83d";
 const GREEN = "#107c41";
 const INK = "#14213d";
@@ -40,32 +40,6 @@ const usePop = (at: number) => {
     ...clamp,
     easing: Easing.bezier(0.34, 1.5, 0.64, 1),
   });
-};
-
-const Background: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ backgroundColor: NAVY, overflow: "hidden" }}>
-      <div
-        style={{
-          position: "absolute",
-          left: -760,
-          top: -340,
-          width: 2600,
-          height: 2600,
-          rotate: `${frame * 0.05}deg`,
-          background:
-            "repeating-conic-gradient(#17397c 0deg 9deg, transparent 9deg 18deg)",
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(13,35,80,0) 25%, rgba(8,20,50,0.85) 100%)",
-        }}
-      />
-    </AbsoluteFill>
-  );
 };
 
 const Title: React.FC<{ top: string; main: string; still?: boolean }> = ({
@@ -121,20 +95,26 @@ const Caption: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div
     style={{
       position: "absolute",
-      top: 1432,
-      left: 90,
-      right: 90,
+      top: 1418,
+      left: 60,
+      right: 60,
       textAlign: "center",
-      color: "white",
-      fontSize: 56,
-      fontWeight: 900,
-      lineHeight: 1.4,
-      WebkitTextStroke: "14px #081432",
-      paintOrder: "stroke fill",
-      whiteSpace: "pre-line",
     }}
   >
-    {children}
+    <div
+      style={{
+        display: "inline-block",
+        padding: "14px 34px 20px",
+        background: "rgba(8,20,50,0.88)",
+        color: "white",
+        fontSize: 56,
+        fontWeight: 900,
+        lineHeight: 1.4,
+        whiteSpace: "pre-line",
+      }}
+    >
+      {children}
+    </div>
   </div>
 );
 
@@ -416,15 +396,15 @@ const Vo: React.FC<{ n: number; at?: number }> = ({ n, at = 0 }) => (
 
 export const ExcelReel: React.FC = () => (
   <AbsoluteFill style={{ fontFamily: FONT }}>
-    <Background />
+    <BlockWorld />
 
-    <Sequence name="1 Hook"  durationInFrames={84}>
+    <Sequence name="1 Hook" durationInFrames={100}>
       <Title still top="Excelの関数" main="もう覚えなくていい" />
       <Sheet still month="2026/12" resultAt={-99} highlightAt={-99} />
       <Vo n={1} at={2} />
     </Sequence>
 
-    <Sequence name="2 Goal" from={84} durationInFrames={108}>
+    <Sequence name="2 Goal" from={100} durationInFrames={114}>
       <Title top="この売上表から" main="月の合計を出す" />
       <Sheet month="2026/12" highlightAt={34} resultAt={78} />
       <Caption>{"12月の売上だけを\n一発で合計します"}</Caption>
@@ -432,7 +412,7 @@ export const ExcelReel: React.FC = () => (
       <Sfx name="ding" at={78} />
     </Sequence>
 
-    <Sequence name="3 Prompt" from={192} durationInFrames={210}>
+    <Sequence name="3 Prompt" from={214} durationInFrames={210}>
       <Title top="ChatGPTに" main="こう送るだけ" />
       <PromptCard />
       <Caption>{"「表の形」＋「出したい答え」\nを送る"}</Caption>
@@ -440,7 +420,7 @@ export const ExcelReel: React.FC = () => (
       <Sfx name="pop" at={0} />
     </Sequence>
 
-    <Sequence name="4 Paste" from={402} durationInFrames={120}>
+    <Sequence name="4 Paste" from={424} durationInFrames={120}>
       <FormulaBar from={4} />
       <Sheet month="2026/12" highlightAt={56} resultAt={70} activeCell="E2" />
       <Caption>式を貼れば、完成！</Caption>
@@ -448,7 +428,7 @@ export const ExcelReel: React.FC = () => (
       <Sfx name="ding" at={70} />
     </Sequence>
 
-    <Sequence name="5 Change month" from={522} durationInFrames={105}>
+    <Sequence name="5 Change month" from={544} durationInFrames={105}>
       <Title top="月を変えれば" main="合計も自動で変わる" />
       <Sequence durationInFrames={40} layout="none">
         <Sheet
@@ -467,7 +447,7 @@ export const ExcelReel: React.FC = () => (
       <Sfx name="pop" at={40} />
     </Sequence>
 
-    <Sequence name="6 Save" from={627} durationInFrames={105}>
+    <Sequence name="6 Save" from={649} durationInFrames={105}>
       <Title top="次に使うときのために" main="保存してね" />
       <PromptCard />
       <Caption>{"この文をChatGPTに送るだけ"}</Caption>
