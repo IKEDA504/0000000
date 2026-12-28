@@ -1,18 +1,19 @@
-import { Audio } from "@remotion/media";
-import {
-  AbsoluteFill,
-  Easing,
-  interpolate,
-  Sequence,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { BlockWorld } from "./BlockWorld";
 import { FONT } from "./fonts";
-
-const YELLOW = "#ffd83d";
-const GREEN = "#107c41";
-const INK = "#14213d";
+import {
+  Caption,
+  clamp,
+  GREEN,
+  INK,
+  Mark,
+  PromptCard,
+  Sfx,
+  Title,
+  usePop,
+  Vo,
+  YELLOW,
+} from "./ui";
 
 const ROWS: [string, number][] = [
   ["2026/11/5", 12800],
@@ -25,98 +26,9 @@ const ROWS: [string, number][] = [
 ];
 const FORMULA = '=SUMIFS(B:B,A:A,">="&D2,\nA:A,"<"&EDATE(D2,1))';
 
-const clamp = {
-  extrapolateLeft: "clamp",
-  extrapolateRight: "clamp",
-} as const;
 const yen = (n: number) => n.toLocaleString("en-US");
 const totalOf = (month: string) =>
   ROWS.filter(([d]) => d.startsWith(month + "/")).reduce((s, r) => s + r[1], 0);
-
-/** 0 → 1 with a small overshoot, starting at `at`. */
-const usePop = (at: number) => {
-  const frame = useCurrentFrame();
-  return interpolate(frame, [at, at + 10], [0, 1], {
-    ...clamp,
-    easing: Easing.bezier(0.34, 1.5, 0.64, 1),
-  });
-};
-
-const Title: React.FC<{ top: string; main: string; still?: boolean }> = ({
-  top,
-  main,
-  still,
-}) => {
-  const pop = usePop(0);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: 262,
-        left: 60,
-        right: 60,
-        textAlign: "center",
-        fontWeight: 900,
-        scale: still ? 1 : 0.85 + pop * 0.15,
-        opacity: still ? 1 : Math.min(1, pop * 2),
-      }}
-    >
-      <div
-        style={{
-          color: "white",
-          fontSize: 84,
-          lineHeight: 1.25,
-          WebkitTextStroke: "16px #081432",
-          paintOrder: "stroke fill",
-        }}
-      >
-        {top}
-      </div>
-      <div
-        style={{
-          display: "inline-block",
-          marginTop: 14,
-          padding: "6px 34px 14px",
-          background: YELLOW,
-          color: INK,
-          fontSize: 98,
-          lineHeight: 1.25,
-          whiteSpace: "nowrap",
-          rotate: "-1.5deg",
-        }}
-      >
-        {main}
-      </div>
-    </div>
-  );
-};
-
-const Caption: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div
-    style={{
-      position: "absolute",
-      top: 1418,
-      left: 60,
-      right: 60,
-      textAlign: "center",
-    }}
-  >
-    <div
-      style={{
-        display: "inline-block",
-        padding: "14px 34px 20px",
-        background: "rgba(8,20,50,0.88)",
-        color: "white",
-        fontSize: 56,
-        fontWeight: 900,
-        lineHeight: 1.4,
-        whiteSpace: "pre-line",
-      }}
-    >
-      {children}
-    </div>
-  </div>
-);
 
 const COLS = [56, 236, 184, 34, 224, 186];
 const x = (i: number) => COLS.slice(0, i).reduce((a, b) => a + b, 0);
@@ -292,53 +204,22 @@ const Sheet: React.FC<{
   );
 };
 
-const Mark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span
-    style={{
-      background: "linear-gradient(transparent 58%, #ffe04d 58%)",
-      fontWeight: 900,
-    }}
-  >
-    {children}
-  </span>
-);
-
-const PromptCard: React.FC = () => {
-  const pop = usePop(0);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 80,
-        top: 650,
-        width: 920,
-        boxSizing: "border-box",
-        padding: "46px 52px 50px",
-        background: "white",
-        color: INK,
-        borderRadius: 36,
-        boxShadow: "0 30px 60px rgba(0,0,0,0.45)",
-        scale: 0.92 + pop * 0.08,
-        fontSize: 58,
-        fontWeight: 700,
-        lineHeight: 1.62,
-      }}
-    >
-      <div>
-        <Mark>A列が日付、B列が売上</Mark>です。
-      </div>
-      <div>
-        <Mark>D2に月の初日</Mark>
-        <span style={{ fontSize: 46 }}>（例：2026/12/1）</span>
-      </div>
-      <div>を入れたら、</div>
-      <div>
-        <Mark>その月の売上を合計</Mark>する
-      </div>
-      <div>Excelの式を作って</div>
+const ExcelPrompt: React.FC = () => (
+  <PromptCard>
+    <div>
+      <Mark>A列が日付、B列が売上</Mark>です。
     </div>
-  );
-};
+    <div>
+      <Mark>D2に月の初日</Mark>
+      <span style={{ fontSize: 46 }}>（例：2026/12/1）</span>
+    </div>
+    <div>を入れたら、</div>
+    <div>
+      <Mark>その月の売上を合計</Mark>する
+    </div>
+    <div>Excelの式を作って</div>
+  </PromptCard>
+);
 
 const FormulaBar: React.FC<{ from: number }> = ({ from }) => {
   const frame = useCurrentFrame();
@@ -378,22 +259,6 @@ const FormulaBar: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
-const Sfx: React.FC<{ name: string; at: number; volume?: number }> = ({
-  name,
-  at,
-  volume = 0.5,
-}) => (
-  <Sequence from={at} layout="none">
-    <Audio src={staticFile(`excel/${name}.wav`)} volume={volume} />
-  </Sequence>
-);
-
-const Vo: React.FC<{ n: number; at?: number }> = ({ n, at = 0 }) => (
-  <Sequence from={at} layout="none" name={`Voice ${n}`}>
-    <Audio src={staticFile(`excel/vo${n}.wav`)} />
-  </Sequence>
-);
-
 export const ExcelReel: React.FC = () => (
   <AbsoluteFill style={{ fontFamily: FONT }}>
     <BlockWorld />
@@ -401,22 +266,22 @@ export const ExcelReel: React.FC = () => (
     <Sequence name="1 Hook" durationInFrames={100}>
       <Title still top="Excelの関数" main="もう覚えなくていい" />
       <Sheet still month="2026/12" resultAt={-99} highlightAt={-99} />
-      <Vo n={1} at={2} />
+      <Vo reel="excel" n={1} at={2} />
     </Sequence>
 
     <Sequence name="2 Goal" from={100} durationInFrames={114}>
       <Title top="この売上表から" main="月の合計を出す" />
       <Sheet month="2026/12" highlightAt={34} resultAt={78} />
       <Caption>{"12月の売上だけを\n一発で合計します"}</Caption>
-      <Vo n={2} at={4} />
+      <Vo reel="excel" n={2} at={4} />
       <Sfx name="ding" at={78} />
     </Sequence>
 
     <Sequence name="3 Prompt" from={214} durationInFrames={210}>
       <Title top="ChatGPTに" main="こう送るだけ" />
-      <PromptCard />
+      <ExcelPrompt />
       <Caption>{"「表の形」＋「出したい答え」\nを送る"}</Caption>
-      <Vo n={3} at={6} />
+      <Vo reel="excel" n={3} at={6} />
       <Sfx name="pop" at={0} />
     </Sequence>
 
@@ -424,7 +289,7 @@ export const ExcelReel: React.FC = () => (
       <FormulaBar from={4} />
       <Sheet month="2026/12" highlightAt={56} resultAt={70} activeCell="E2" />
       <Caption>式を貼れば、完成！</Caption>
-      <Vo n={4} at={8} />
+      <Vo reel="excel" n={4} at={8} />
       <Sfx name="ding" at={70} />
     </Sequence>
 
@@ -443,15 +308,15 @@ export const ExcelReel: React.FC = () => (
         <Sheet month="2026/11" highlightAt={0} resultAt={8} activeCell="D2" />
       </Sequence>
       <Caption>{"12月 → 11月に変えてもOK"}</Caption>
-      <Vo n={5} at={4} />
+      <Vo reel="excel" n={5} at={4} />
       <Sfx name="pop" at={40} />
     </Sequence>
 
     <Sequence name="6 Save" from={649} durationInFrames={105}>
       <Title top="次に使うときのために" main="保存してね" />
-      <PromptCard />
+      <ExcelPrompt />
       <Caption>{"この文をChatGPTに送るだけ"}</Caption>
-      <Vo n={6} at={4} />
+      <Vo reel="excel" n={6} at={4} />
     </Sequence>
   </AbsoluteFill>
 );

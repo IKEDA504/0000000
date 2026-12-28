@@ -11,7 +11,71 @@ import * as THREE from "three";
 
 // An original block-style landscape: every texture is a 16x16 grid drawn below.
 
-const SKY = "#7db4ff";
+export type Theme = "day" | "sunset" | "snow" | "autumn" | "cherry";
+
+type Look = {
+  sky: string;
+  fog: string;
+  cloud: string;
+  ambient: number;
+  sun: number;
+  sunColor: string;
+  grass: string[];
+  leaf: string[];
+};
+
+const LOOKS: Record<Theme, Look> = {
+  day: {
+    sky: "#7db4ff",
+    fog: "#a9cdfb",
+    cloud: "#ffffff",
+    ambient: 1.5,
+    sun: 2.2,
+    sunColor: "#ffffff",
+    grass: ["#5fa83a", "#6ab744", "#75c44d", "#579c35"],
+    leaf: ["#3f8a2e", "#357a27", "#4a9a37", "#2c6a20"],
+  },
+  sunset: {
+    sky: "#ff9a5c",
+    fog: "#ffc188",
+    cloud: "#ffe0c2",
+    ambient: 1.25,
+    sun: 2,
+    sunColor: "#ffb46b",
+    grass: ["#5fa83a", "#6ab744", "#75c44d", "#579c35"],
+    leaf: ["#3f8a2e", "#357a27", "#4a9a37", "#2c6a20"],
+  },
+  snow: {
+    sky: "#9cc8ee",
+    fog: "#d3e6f5",
+    cloud: "#ffffff",
+    ambient: 1.5,
+    sun: 1.9,
+    sunColor: "#ffffff",
+    grass: ["#e8f1f7", "#f4f9fc", "#dce8f1", "#ffffff"],
+    leaf: ["#2f6a4a", "#dfeaf1", "#3a7a56", "#f2f8fb"],
+  },
+  autumn: {
+    sky: "#86bdf5",
+    fog: "#c9dcef",
+    cloud: "#ffffff",
+    ambient: 1.5,
+    sun: 2.2,
+    sunColor: "#fff1d6",
+    grass: ["#a3a03c", "#b3ae47", "#8f9434", "#c0b552"],
+    leaf: ["#d9702a", "#c4551f", "#e8923a", "#b8431c"],
+  },
+  cherry: {
+    sky: "#8cc4ff",
+    fog: "#cfe0fb",
+    cloud: "#ffffff",
+    ambient: 1.6,
+    sun: 2.1,
+    sunColor: "#ffffff",
+    grass: ["#6cb548", "#78c252", "#84cf5c", "#62a840"],
+    leaf: ["#f5a9c8", "#ee93b8", "#fbc3d9", "#e67fa9"],
+  },
+};
 const HALF_WIDTH = 26;
 const LENGTH = 110;
 const SPEED = 1.7; // blocks per second
@@ -39,23 +103,23 @@ const makeTexture = (seed: string, paint: Paint) => {
   return texture;
 };
 
-const GRASS = ["#5fa83a", "#6ab744", "#75c44d", "#579c35"];
 const DIRT = ["#86603f", "#7a5537", "#946b47", "#6d4b30"];
 const PATH = ["#c7a767", "#bb9a5b", "#d1b375", "#b08f52"];
-const LEAF = ["#3f8a2e", "#357a27", "#4a9a37", "#2c6a20"];
 const BARK = ["#6b4c2c", "#5c4025", "#775633"];
 const STONE = ["#8d8d8d", "#7f7f7f", "#999999", "#747474"];
 
 type Kind = "grass" | "path" | "dirt" | "log" | "leaf" | "stone";
 
-const makeMaterials = (): Record<Kind, THREE.Material | THREE.Material[]> => {
+const makeMaterials = (
+  look: Look,
+): Record<Kind, THREE.Material | THREE.Material[]> => {
   const lambert = (seed: string, paint: Paint) =>
     new THREE.MeshLambertMaterial({ map: makeTexture(seed, paint) });
   const dirt = lambert("dirt", (_x, _y, r) => shade(DIRT, r));
-  const grassTop = lambert("grass", (_x, _y, r) => shade(GRASS, r));
+  const grassTop = lambert("grass", (_x, _y, r) => shade(look.grass, r));
   const grassSide = lambert("side", (px, py, r) =>
     py < 3 + Math.floor(random(`edge-${px}`) * 3)
-      ? shade(GRASS, r)
+      ? shade(look.grass, r)
       : shade(DIRT, r),
   );
   const ring = lambert("ring", (px, py, r) =>
@@ -72,7 +136,7 @@ const makeMaterials = (): Record<Kind, THREE.Material | THREE.Material[]> => {
     grass: [grassSide, grassSide, grassTop, dirt, grassSide, grassSide],
     path: lambert("path", (_x, _y, r) => shade(PATH, r)),
     log: [bark, bark, ring, ring, bark, bark],
-    leaf: lambert("leaf", (_x, _y, r) => shade(LEAF, r)),
+    leaf: lambert("leaf", (_x, _y, r) => shade(look.leaf, r)),
     stone: lambert("stone", (_x, _y, r) => shade(STONE, r)),
   };
 };
@@ -173,7 +237,7 @@ const Camera: React.FC = () => {
   return null;
 };
 
-const Clouds: React.FC = () => {
+const Clouds: React.FC<{ color: string }> = ({ color }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const clouds = useMemo(
@@ -192,16 +256,16 @@ const Clouds: React.FC = () => {
       {clouds.map((c, i) => (
         <mesh key={i} position={[c.x, c.y, c.z]}>
           <boxGeometry args={[c.w, 1, c.d]} />
-          <meshBasicMaterial color="#ffffff" fog={false} toneMapped={false} />
+          <meshBasicMaterial color={color} fog={false} toneMapped={false} />
         </mesh>
       ))}
     </group>
   );
 };
 
-const World: React.FC = () => {
+const World: React.FC<{ look: Look }> = ({ look }) => {
   const blocks = useMemo(buildWorld, []);
-  const materials = useMemo(makeMaterials, []);
+  const materials = useMemo(() => makeMaterials(look), [look]);
   const cube = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   return (
     <>
@@ -219,22 +283,27 @@ const World: React.FC = () => {
   );
 };
 
-export const BlockWorld: React.FC = () => {
+export const BlockWorld: React.FC<{ theme?: Theme }> = ({ theme = "day" }) => {
+  const look = LOOKS[theme];
   const { width, height } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ backgroundColor: SKY }}>
+    <AbsoluteFill style={{ backgroundColor: look.sky }}>
       <ThreeCanvas
         width={width}
         height={height}
         camera={{ fov: 72, near: 0.1, far: 140 }}
       >
-        <color attach="background" args={[SKY]} />
-        <fog attach="fog" args={["#a9cdfb", 26, 72]} />
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[8, 20, 10]} intensity={2.2} />
+        <color attach="background" args={[look.sky]} />
+        <fog attach="fog" args={[look.fog, 26, 72]} />
+        <ambientLight intensity={look.ambient} />
+        <directionalLight
+          position={[8, 20, 10]}
+          intensity={look.sun}
+          color={look.sunColor}
+        />
         <Camera />
-        <World />
-        <Clouds />
+        <World look={look} />
+        <Clouds color={look.cloud} />
       </ThreeCanvas>
     </AbsoluteFill>
   );
