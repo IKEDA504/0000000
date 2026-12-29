@@ -42,7 +42,7 @@ export const POLLS: {
     kicker: "コピペで使える一言5選",
     line: "どれから",
     main: "試したい？",
-    foot: "くわしくはカルーセル投稿で",
+    foot: "くわしくはプロフィールの投稿で",
   },
   {
     theme: "snow",
@@ -96,7 +96,7 @@ export const StoryPoll: React.FC<{ index: number }> = ({ index }) => {
             display: "inline-block",
             background: YELLOW,
             color: INK,
-            fontSize: 164,
+            fontSize: poll.main.length > 5 ? 140 : 160,
             lineHeight: 1.2,
             padding: "4px 40px 26px",
             rotate: "-1.5deg",
