@@ -1,5 +1,6 @@
 import { Composition, Still } from "remotion";
 import { AskReel } from "./AskReel";
+import { Carousel } from "./Carousel";
 import {
   AskCover,
   ExcelCover,
@@ -56,5 +57,15 @@ export const RemotionRoot: React.FC = () => (
     <Still id="AskCover" component={AskCover} width={1080} height={1920} />
     <Still id="PdfCover" component={PdfCover} width={1080} height={1920} />
     <Still id="TidyCover" component={TidyCover} width={1080} height={1920} />
+    {[1, 2, 3, 4, 5, 6, 7, 8].map((page) => (
+      <Still
+        key={page}
+        id={`Carousel${page}`}
+        component={Carousel}
+        width={1080}
+        height={1350}
+        defaultProps={{ page }}
+      />
+    ))}
   </>
 );
