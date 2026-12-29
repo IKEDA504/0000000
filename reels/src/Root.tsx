@@ -11,6 +11,7 @@ import {
 import { ExcelReel } from "./ExcelReel";
 import { PdfReel } from "./PdfReel";
 import { PosterReel } from "./PosterReel";
+import { POLLS, StoryPoll } from "./StoryPolls";
 import { TidyReel } from "./TidyReel";
 
 const format = { fps: 30, width: 1080, height: 1920 };
@@ -65,6 +66,16 @@ export const RemotionRoot: React.FC = () => (
         width={1080}
         height={1350}
         defaultProps={{ page }}
+      />
+    ))}
+    {POLLS.map((_, index) => (
+      <Still
+        key={index}
+        id={`StoryPoll${index + 1}`}
+        component={StoryPoll}
+        width={1080}
+        height={1920}
+        defaultProps={{ index }}
       />
     ))}
   </>
