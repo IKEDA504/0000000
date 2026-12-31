@@ -22,18 +22,22 @@ import {
 
 const W = 570;
 const H = 756;
-type Photo = "base" | "sunset" | "rain";
 
 /** Shows `from`, then wipes to `to`, starting `start` percent across. */
-const Wipe: React.FC<{
-  from: Photo;
-  to: Photo;
+export const Wipe: React.FC<{
+  from: string;
+  to: string;
   at: number;
   start?: number;
 }> = ({ from, to, at, start = 0 }) => {
   const frame = useCurrentFrame();
   const split = interpolate(frame, [at, at + 16], [start, 100], clamp);
-  const image = { width: W, height: H, position: "absolute" } as const;
+  const image = {
+    width: W,
+    height: H,
+    position: "absolute",
+    objectFit: "cover",
+  } as const;
   return (
     <div
       style={{
@@ -46,9 +50,9 @@ const Wipe: React.FC<{
         boxShadow: "0 0 0 12px white, 0 30px 60px rgba(0,0,0,0.5)",
       }}
     >
-      <Img src={staticFile(`poster/${from}.jpg`)} style={image} />
+      <Img src={staticFile(from)} style={image} />
       <Img
-        src={staticFile(`poster/${to}.jpg`)}
+        src={staticFile(to)}
         style={{ ...image, clipPath: `inset(0 0 0 ${100 - split}%)` }}
       />
       {split > 0 && split < 100 ? (
@@ -134,7 +138,7 @@ export const PosterReel: React.FC = () => (
 
     <Sequence name="1 Hook" durationInFrames={104}>
       <Title still top="写真1枚＋この一言で" main="こうなる" />
-      <Wipe from="base" to="sunset" at={42} start={50} />
+      <Wipe from="poster/base.jpg" to="poster/sunset.jpg" at={42} start={50} />
       <Caption top={1440}>映画のポスターみたいに</Caption>
       <Vo reel="poster" n={1} at={2} />
       <Sfx name="ding" at={56} />
@@ -142,7 +146,7 @@ export const PosterReel: React.FC = () => (
 
     <Sequence name="2 Before" from={104} durationInFrames={82}>
       <Title top="元の写真は" main="ふつうの1枚" />
-      <Wipe from="base" to="sunset" at={58} />
+      <Wipe from="poster/base.jpg" to="poster/sunset.jpg" at={58} />
       <Vo reel="poster" n={2} at={4} />
     </Sequence>
 
@@ -155,7 +159,7 @@ export const PosterReel: React.FC = () => (
 
     <Sequence name="4 Variation" from={396} durationInFrames={136}>
       <Title top="背景の言葉を変えると" main="雰囲気も変わる" />
-      <Wipe from="sunset" to="rain" at={40} />
+      <Wipe from="poster/sunset.jpg" to="poster/rain.jpg" at={40} />
       <Swap at={48} />
       <Vo reel="poster" n={4} at={4} />
       <Sfx name="ding" at={48} />

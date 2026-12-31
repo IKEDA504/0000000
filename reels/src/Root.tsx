@@ -9,6 +9,7 @@ import {
   TidyCover,
 } from "./Covers";
 import { ExcelReel } from "./ExcelReel";
+import { KIMONO_FRAMES, KimonoReel } from "./KimonoReel";
 import { PdfReel } from "./PdfReel";
 import { PosterReel } from "./PosterReel";
 import { POLLS, StoryPoll } from "./StoryPolls";
@@ -46,6 +47,17 @@ export const RemotionRoot: React.FC = () => (
       id="TidyReel"
       component={TidyReel}
       durationInFrames={710}
+      {...format}
+    />
+    <Composition
+      id="KimonoReel"
+      component={KimonoReel}
+      durationInFrames={KIMONO_FRAMES}
+      defaultProps={{
+        shrine: "kimono/shrine.jpg",
+        plum: "kimono/plum.jpg",
+        voice: true,
+      }}
       {...format}
     />
     <Still id="ExcelCover" component={ExcelCover} width={1080} height={1920} />
