@@ -8,10 +8,10 @@ import {
 import { BlockWorld } from "./BlockWorld";
 import { FONT } from "./fonts";
 import { Wipe } from "./PosterReel";
-import { Caption, Mark, PromptCard, Sfx, Title, Vo } from "./ui";
+import { Caption, Mark, Note, PromptCard, Sfx, Title, Vo } from "./ui";
 
 /** Scene lengths in frames; set these to the narration lengths plus a pad. */
-const LENGTHS = [66, 72, 230, 110, 84];
+const LENGTHS = [66, 66, 180, 96, 78];
 const START = LENGTHS.map((_, i) =>
   LENGTHS.slice(0, i).reduce((a, b) => a + b, 0),
 );
@@ -75,7 +75,8 @@ export const KimonoReel: React.FC<{
       </Sequence>
       <Sequence name="2 Before" from={START[1]} durationInFrames={LENGTHS[1]}>
         <Title top="もとは" main="ふつうの1枚" />
-        <Wipe from={BASE} to={shrine} at={52} />
+        <Wipe from={BASE} to={shrine} at={48} />
+        <Note top={1440}>※人物はAIで作った架空の人物です</Note>
         {vo(2)}
       </Sequence>
       <Sequence name="3 Prompt" from={START[2]} durationInFrames={LENGTHS[2]}>
@@ -93,14 +94,15 @@ export const KimonoReel: React.FC<{
         durationInFrames={LENGTHS[3]}
       >
         <Title top="背景を変えると" main="別の1枚に" />
-        <Wipe from={shrine} to={plum} at={36} />
+        <Wipe from={shrine} to={plum} at={30} />
         <Caption top={1440}>「雪の神社」→「梅の庭」</Caption>
         {vo(4)}
-        <Sfx name="ding" at={44} />
+        <Sfx name="ding" at={40} />
       </Sequence>
       <Sequence name="5 Send" from={START[4]} durationInFrames={LENGTHS[4]}>
         <Title top="一緒に撮りたい人に" main="送ってね" />
-        <Wipe from={shrine} to={shrine} at={0} />
+        {/* Ends on the half-and-half frame the reel opens with, so it loops. */}
+        <Wipe from={BASE} to={shrine} at={58} start={100} end={50} />
         <Caption top={1440}>指示文はキャプションに</Caption>
         {vo(5)}
       </Sequence>

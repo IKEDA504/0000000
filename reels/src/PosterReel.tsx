@@ -29,9 +29,10 @@ export const Wipe: React.FC<{
   to: string;
   at: number;
   start?: number;
-}> = ({ from, to, at, start = 0 }) => {
+  end?: number;
+}> = ({ from, to, at, start = 0, end = 100 }) => {
   const frame = useCurrentFrame();
-  const split = interpolate(frame, [at, at + 16], [start, 100], clamp);
+  const split = interpolate(frame, [at, at + 16], [start, end], clamp);
   const image = {
     width: W,
     height: H,

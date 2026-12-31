@@ -4,6 +4,7 @@ import { Carousel } from "./Carousel";
 import {
   AskCover,
   ExcelCover,
+  KimonoCover,
   PdfCover,
   PosterCover,
   TidyCover,
@@ -59,6 +60,12 @@ export const RemotionRoot: React.FC = () => (
         voice: true,
       }}
       {...format}
+    />
+    <Still
+      id="KimonoCover"
+      component={KimonoCover}
+      width={1080}
+      height={1920}
     />
     <Still id="ExcelCover" component={ExcelCover} width={1080} height={1920} />
     <Still

@@ -94,7 +94,7 @@ const Photo: React.FC<{
 }> = ({ name, label, side }) => (
   <div style={{ position: "absolute", top: 880, [side]: 60, width: 460 }}>
     <Img
-      src={staticFile(`poster/${name}.jpg`)}
+      src={staticFile(name)}
       style={{
         width: 460,
         height: 611,
@@ -125,8 +125,8 @@ export const PosterCover: React.FC = () => (
     kicker="ChatGPTに一言送るだけ"
     lines={["写真1枚が", "映画ポスター"]}
   >
-    <Photo name="base" label="元の写真" side="left" />
-    <Photo name="sunset" label="一言でこう" side="right" />
+    <Photo name="poster/base.jpg" label="元の写真" side="left" />
+    <Photo name="poster/sunset.jpg" label="一言でこう" side="right" />
   </Cover>
 );
 
@@ -223,5 +223,16 @@ export const TidyCover: React.FC = () => (
       ↓
     </div>
     <Table rows={AFTER} top={1272} rowHeight={60} tidy />
+  </Cover>
+);
+
+export const KimonoCover: React.FC = () => (
+  <Cover
+    theme="snow"
+    kicker="写真1枚をChatGPTに"
+    lines={["着てないのに", "晴れ着姿"]}
+  >
+    <Photo name="poster/base.jpg" label="元の写真" side="left" />
+    <Photo name="kimono/shrine.jpg" label="一言でこう" side="right" />
   </Cover>
 );
