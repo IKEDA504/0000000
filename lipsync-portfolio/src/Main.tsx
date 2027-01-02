@@ -275,7 +275,7 @@ export const Main = () => {
         <Note />
       </Sequence>
       {voice.map((s, i) => <Sequence key={i} name={`声${i + 1}`} from={Math.round(s * fps)}><Audio src={staticFile(`s${i + 1}.wav`)} /></Sequence>)}
-      <Audio name="BGMと効果音" src={staticFile('music.wav')} />
+      <Audio name="BGMと効果音" src={staticFile('music.wav')} volume={(f) => interpolate(f / fps, [52.2, 53], [0.13, 0.4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
     </AbsoluteFill>
   );
 };
